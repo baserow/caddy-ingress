@@ -80,6 +80,18 @@ func (p ConfigMapPlugin) GlobalHandler(config *converter.Config, store *store.St
 		}
 	}
 
+	// Caddy keeps an idle keep-alive (HTTP/1.1) or stream-less (HTTP/2)
+	// connection open for 5 minutes by default. Behind a load balancer
+	// with a hard connection cap, clients that open one connection per
+	// request and never close it then pin the cap with a modest
+	// connection rate (cap / 300s). A shorter idle timeout bounds that.
+	if cfgMap.IdleTimeout > 0 {
+		httpServer.IdleTimeout = cfgMap.IdleTimeout
+	}
+	if cfgMap.ReadHeaderTimeout > 0 {
+		httpServer.ReadHeaderTimeout = cfgMap.ReadHeaderTimeout
+	}
+
 	if cfgMap.ProxyProtocol {
 		// Without an allow list Caddy strips the PROXY header but discards
 		// its contents (fallback policy "ignore"), so the logged client IP
