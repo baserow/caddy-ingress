@@ -24,6 +24,10 @@ type ConfigMapOptions struct {
 	OnDemandTLS           bool           `json:"onDemandTLS,omitempty"`
 	OnDemandAsk           string         `json:"onDemandAsk,omitempty"`
 	OCSPCheckInterval     caddy.Duration `json:"ocspCheckInterval,omitempty"`
+	// IdleTimeout and ReadHeaderTimeout override Caddy's HTTP server
+	// defaults (5m and 1m). Zero keeps the default.
+	IdleTimeout       caddy.Duration `json:"idleTimeout,omitempty"`
+	ReadHeaderTimeout caddy.Duration `json:"readHeaderTimeout,omitempty"`
 }
 
 func stringToCaddyDurationHookFunc() mapstructure.DecodeHookFunc {
